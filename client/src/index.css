@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-background: #ffffff;
+  --app-foreground: #171717;
+  --app-surface: #f6f8f9;
+  --app-border: #e5e7eb;
+  --app-muted: #737373;
+  --app-brand: #1976d2;
+  --app-brand-hover: #1565c0;
+}
+
+:root.dark {
+  --app-background: #14171c;
+  --app-foreground: #f1f3f5;
+  --app-surface: #20252c;
+  --app-border: #30363f;
+  --app-muted: #9ca3af;
+  --app-brand: #64a8f5;
+  --app-brand-hover: #90c2fa;
+}
+
+@theme inline {
+  --color-background: var(--app-background);
+  --color-foreground: var(--app-foreground);
+  --color-surface: var(--app-surface);
+  --color-border: var(--app-border);
+  --color-muted: var(--app-muted);
+  --color-brand: var(--app-brand);
+  --color-brand-hover: var(--app-brand-hover);
+
+  --font-sans: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--app-foreground);
+  background: var(--app-background);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Existing workspace components */
+
+@layer utilities {
+  .dark .workspace .bg-white {
+    background-color: var(--app-background);
+  }
+
+  .dark .workspace .text-neutral-900,
+  .dark .workspace .text-neutral-800,
+  .dark .workspace .text-neutral-700,
+  .dark .workspace .text-black {
+    color: var(--app-foreground);
+  }
+
+  .dark .workspace .text-neutral-600,
+  .dark .workspace .text-neutral-500,
+  .dark .workspace .text-neutral-400 {
+    color: var(--app-muted);
+  }
+
+  .dark .workspace .border-neutral-100,
+  .dark .workspace .border-neutral-200,
+  .dark .workspace .border-neutral-300 {
+    border-color: var(--app-border);
+  }
+
+  .dark .workspace .bg-neutral-100,
+  .dark .workspace .bg-neutral-200 {
+    background-color: var(--app-surface);
+  }
+
+  .dark .workspace .hover\:bg-neutral-200:hover {
+    background-color: #30363f;
+  }
+
+  .dark .workspace .hover\:bg-neutral-100:hover {
+    background-color: #292e36;
+  }
+
+  .dark .workspace .hover\:bg-red-50:hover {
+    background-color: #392327;
+  }
+
+  .dark .workspace .text-red-600 {
+    color: #f87171;
+  }
+
+  /* Keep task cards independent of workspace text colors */
+  .dark .workspace .task-card {
+    color: #171717;
+    color-scheme: light;
+  }
+}
+
+.dark .workspace select option {
+  background-color: var(--app-surface);
+  color: var(--app-foreground);
+}
+
+.dark .workspace input::placeholder,
+.dark .workspace textarea::placeholder {
+  color: var(--app-muted);
+}
+
+.dark .workspace input,
+.dark .workspace textarea,
+.dark .workspace select {
+  caret-color: var(--app-foreground);
+}
+
+.dark .workspace .shadow-md {
+  --tw-shadow-color: rgb(0 0 0 / 25%);
+}
+
+.dark .workspace .shadow-lg {
+  --tw-shadow-color: rgb(0 0 0 / 35%);
+}
+
+/* auth-layout persistent color */
+/* Authentication pages always retain the original light theme. */
+.auth-layout {
+  --app-background: #ffffff;
+  --app-foreground: #171717;
+  --app-surface: #f6f8f9;
+  --app-border: #e5e7eb;
+  --app-muted: #737373;
+  --app-brand: #1976d2;
+  --app-brand-hover: #1565c0;
+
+  color-scheme: light;
+  color: var(--app-foreground);
+  background-color: var(--app-background);
+}
+
+/* Firefox autofill */
+.auth-layout input:autofill {
+  filter: none;
+  color: #171717;
+  background-color: transparent;
+}
+
+/* Chromium autofill */
+.auth-layout input:-webkit-autofill,
+.auth-layout input:-webkit-autofill:hover,
+.auth-layout input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #171717;
+  -webkit-box-shadow: 0 0 0 1000px #f6f8f9 inset;
+  caret-color: #171717;
+}
